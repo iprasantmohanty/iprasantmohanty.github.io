@@ -58,34 +58,32 @@
 
       <!-- ================= TEACHING EXPERIENCES ================= -->
 
-     
-
 
 <div class="col-md-12">
 
 <style>
-/* =========================================
-   TEACHING EXPERIENCE - CHRONOLOGICAL TIMELINE
-   Latest experience appears at the top
-========================================= */
+/* =============================================
+   COMPACT ZIGZAG ACADEMIC HIGHWAY TIMELINE
+============================================= */
 
 .academic-timeline-section {
     max-width: 1150px;
-    margin: 35px auto;
-    padding: 10px 15px 35px;
+    margin: 30px auto;
+    padding: 10px 15px 30px;
     font-family: 'Segoe UI', Arial, sans-serif;
+    overflow: hidden;
 }
 
 .timeline-heading {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 35px;
 }
 
 .timeline-heading h2 {
     color: #263b5e;
     font-size: 27px;
     font-weight: 700;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
 }
 
 .timeline-heading p {
@@ -94,143 +92,176 @@
     margin: 0;
 }
 
-/* Main timeline */
+/* Main timeline container */
 
-.academic-timeline {
+.academic-highway {
     position: relative;
     max-width: 1050px;
     margin: 0 auto;
     padding: 5px 0;
 }
 
-/* Central vertical line */
+/* Central highway */
 
-.academic-timeline::before {
+.academic-highway::before {
     content: '';
     position: absolute;
-    width: 3px;
-    background: #dce5f1;
+    width: 15px;
     top: 0;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    border-radius: 5px;
+    background: #263b5e;
+    border-left: 2px solid #506786;
+    border-right: 2px solid #506786;
+    border-radius: 8px;
+    z-index: 0;
 }
 
-/* Timeline entries */
+/* Dashed highway marking */
 
-.timeline-entry {
-    position: relative;
-    width: 50%;
-    padding: 15px 45px;
-    box-sizing: border-box;
-    margin-bottom: 25px;
-}
-
-/* Left and right positioning */
-
-.timeline-entry.left {
-    left: 0;
-    text-align: right;
-}
-
-.timeline-entry.right {
-    left: 50%;
-    text-align: left;
-}
-
-/* Timeline markers */
-
-.timeline-entry::before {
+.academic-highway::after {
     content: '';
     position: absolute;
-    width: 15px;
-    height: 15px;
-    background: #ffffff;
-    border: 4px solid #49688f;
-    border-radius: 50%;
-    top: 38px;
+    width: 3px;
+    top: 8px;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 12px,
+        transparent 12px,
+        transparent 23px
+    );
+    z-index: 1;
+    opacity: 0.9;
+}
+
+/* Each timeline stage contains two cards */
+
+.timeline-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 90px;
+    align-items: start;
+    margin-bottom: 28px;
     z-index: 2;
-    box-sizing: content-box;
 }
 
-.timeline-entry.left::before {
-    right: -11px;
-}
-
-.timeline-entry.right::before {
-    left: -11px;
-}
-
-/* Current institution marker */
-
-.timeline-entry.current::before {
-    background: #263b5e;
-    border-color: #263b5e;
-    box-shadow: 0 0 0 5px #e7edf6;
-}
-
-/* Timeline cards */
+/* Individual timeline cards */
 
 .timeline-card {
     position: relative;
     background: #ffffff;
-    border: 1px solid #e7ecf3;
-    border-radius: 13px;
-    padding: 22px 22px 20px;
-    box-shadow: 0 4px 18px rgba(38, 59, 94, 0.07);
+    border: 1px solid #e5ebf3;
+    border-radius: 12px;
+    padding: 19px 20px 17px;
+    box-shadow: 0 4px 17px rgba(38, 59, 94, 0.075);
     transition: all 0.25s ease;
-    min-height: 340px;
+    min-width: 0;
+    min-height: 305px;
     display: flex;
     flex-direction: column;
 }
 
 .timeline-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 28px rgba(38, 59, 94, 0.13);
+    box-shadow: 0 10px 25px rgba(38, 59, 94, 0.13);
     border-color: #cbd8e9;
 }
 
-/* Highlight current institution */
+/* Alternating vertical position */
 
-.timeline-entry.current .timeline-card {
+.timeline-card.right-card {
+    margin-top: 32px;
+}
+
+/* Current institution */
+
+.timeline-card.current-card {
     border-top: 4px solid #263b5e;
 }
 
-/* Institute logos */
+/* Card connector lines */
+
+.timeline-card.left-card::after {
+    content: '';
+    position: absolute;
+    top: 37px;
+    right: -46px;
+    width: 46px;
+    height: 3px;
+    background: #49688f;
+}
+
+.timeline-card.right-card::before {
+    content: '';
+    position: absolute;
+    top: 37px;
+    left: -46px;
+    width: 46px;
+    height: 3px;
+    background: #49688f;
+}
+
+/* Timeline junction markers */
+
+.timeline-stage .road-marker {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 3px solid #ffffff;
+    background: #8da3c0;
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: 0 0 0 2px #49688f;
+}
+
+.timeline-stage .road-marker.current-marker {
+    background: #e8c76b;
+    box-shadow: 0 0 0 2px #263b5e;
+}
+
+/* Logo */
 
 .timeline-logo {
-    height: 75px;
     width: 100%;
+    height: 65px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 13px;
+    margin-bottom: 12px;
 }
 
 .timeline-logo img {
-    max-width: 145px;
-    max-height: 68px;
+    max-width: 135px;
+    max-height: 62px;
     width: auto;
     height: auto;
     object-fit: contain;
 }
 
-/* Institute names */
+/* Institution name */
 
 .timeline-institute {
     color: #263b5e;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 1.45;
-    min-height: 46px;
-    margin-bottom: 6px;
+    line-height: 1.4;
+    text-align: center;
+    min-height: 42px;
+    margin-bottom: 5px;
 }
 
 .timeline-institute a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
 }
 
 .timeline-institute a:hover {
@@ -238,24 +269,43 @@
 }
 
 .timeline-subtitle {
-    color: #8a96a7;
-    font-size: 11.5px;
-    line-height: 1.5;
-    min-height: 32px;
-    margin-bottom: 14px;
+    color: #8994a5;
+    font-size: 11px;
+    line-height: 1.45;
+    text-align: center;
+    min-height: 29px;
+    margin-bottom: 10px;
 }
 
 /* Designation */
 
 .timeline-designation {
-    display: inline-block;
+    display: table;
+    align-self: center;
     background: #edf3fb;
     color: #315681;
-    padding: 7px 13px;
+    padding: 6px 12px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 650;
-    margin: 0 auto 15px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Current institution label */
+
+.timeline-current-label {
+    display: table;
+    align-self: center;
+    color: #ffffff;
+    background: #263b5e;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 /* Details */
@@ -263,24 +313,22 @@
 .timeline-details {
     width: 100%;
     border-top: 1px solid #edf0f5;
-    padding-top: 13px;
+    padding-top: 11px;
     margin-top: auto;
-    text-align: left;
 }
 
 .timeline-detail-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-size: 12px;
-    line-height: 1.5;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    line-height: 1.45;
 }
 
 .timeline-detail-label {
-    color: #8a95a6;
-    font-weight: 500;
+    color: #8994a5;
     flex-shrink: 0;
 }
 
@@ -290,14 +338,12 @@
     text-align: right;
 }
 
-/* NIRF rank */
-
 .timeline-rank {
     display: inline-block;
     background: #f1f5fb;
     color: #263b5e;
     border: 1px solid #e2eaf5;
-    padding: 3px 9px;
+    padding: 3px 8px;
     border-radius: 5px;
     font-weight: 700;
 }
@@ -307,85 +353,109 @@
     font-weight: 500;
 }
 
-/* Current institution label */
+/* Final single-card stage */
 
-.timeline-current-label {
-    display: inline-block;
-    color: #ffffff;
-    background: #263b5e;
-    font-size: 10px;
-    font-weight: 650;
-    padding: 5px 10px;
-    border-radius: 4px;
-    margin: 0 auto 12px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+.timeline-stage.last-stage {
+    margin-bottom: 0;
 }
 
-/* Responsive tablet layout */
+.timeline-stage.last-stage .timeline-card {
+    grid-column: 1;
+}
 
-@media screen and (max-width: 992px) {
+/* =============================================
+   TABLET LAYOUT
+============================================= */
 
-    .timeline-entry {
-        padding-left: 30px;
-        padding-right: 30px;
+@media screen and (max-width: 850px) {
+
+    .timeline-stage {
+        column-gap: 55px;
     }
 
     .timeline-card {
-        padding: 20px 15px;
+        padding: 17px 14px;
+        min-height: 320px;
+    }
+
+    .timeline-card.left-card::after {
+        right: -29px;
+        width: 29px;
+    }
+
+    .timeline-card.right-card::before {
+        left: -29px;
+        width: 29px;
     }
 
 }
 
-/* Responsive mobile layout */
+/* =============================================
+   MOBILE LAYOUT
+============================================= */
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 650px) {
 
     .academic-timeline-section {
         padding: 5px;
     }
 
     .timeline-heading {
-        margin-bottom: 30px;
+        margin-bottom: 25px;
     }
 
     .timeline-heading h2 {
-        font-size: 23px;
+        font-size: 22px;
     }
 
-    .academic-timeline::before {
-        left: 13px;
+    /* Highway moves to the left */
+
+    .academic-highway::before {
+        left: 12px;
+        transform: none;
+        width: 11px;
+    }
+
+    .academic-highway::after {
+        left: 17px;
         transform: none;
     }
 
-    .timeline-entry,
-    .timeline-entry.left,
-    .timeline-entry.right {
+    /* One card per row on mobile */
+
+    .timeline-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-left: 38px;
+    }
+
+    .timeline-card,
+    .timeline-card.right-card {
         width: 100%;
-        left: 0;
-        padding: 12px 0 12px 43px;
-        text-align: left;
-        margin-bottom: 15px;
+        min-height: 0;
+        margin-top: 0;
+        padding: 18px 15px;
     }
 
-    .timeline-entry.left::before,
-    .timeline-entry.right::before {
-        left: 3px;
+    .timeline-card.left-card::after,
+    .timeline-card.right-card::before {
+        top: 37px;
+        left: -26px;
         right: auto;
-        top: 35px;
+        width: 26px;
+        height: 3px;
     }
 
-    .timeline-card {
-        min-height: 320px;
-        padding: 20px 17px;
+    .timeline-stage .road-marker {
+        left: 17px;
+        top: 28px;
+        transform: translateX(-50%);
     }
 
-    .timeline-logo {
-        height: 65px;
-    }
-
-    .timeline-logo img {
-        max-height: 58px;
+    .timeline-stage.last-stage .timeline-card {
+        width: 100%;
     }
 
 }
@@ -397,18 +467,24 @@
 
     <div class="timeline-heading">
         <h2>Teaching &amp; Academic Experience</h2>
-        <p>My academic and professional journey</p>
+        <p>My academic and professional journey from 2010 to present</p>
     </div>
 
 
-    <div class="academic-timeline">
+    <div class="academic-highway">
 
 
-        <!-- 1. SRM UNIVERSITY AP : JAN 2025 - PRESENT -->
+        <!-- ===================================
+             STAGE 1: 2025 AND 2021
+        ==================================== -->
 
-        <div class="timeline-entry left current">
+        <div class="timeline-stage">
 
-            <div class="timeline-card">
+            <span class="road-marker current-marker"></span>
+
+            <!-- SRM UNIVERSITY AP -->
+
+            <div class="timeline-card left-card current-card">
 
                 <div class="timeline-current-label">
                     Current Institution
@@ -464,20 +540,16 @@
 
             </div>
 
-        </div>
 
+            <!-- NIT MEGHALAYA -->
 
-        <!-- 2. NIT MEGHALAYA : JULY 2021 - DEC 2024 -->
-
-        <div class="timeline-entry right">
-
-            <div class="timeline-card">
+            <div class="timeline-card right-card">
 
                 <div class="timeline-logo">
                     <a href="https://www.nitm.ac.in/"
                        target="_blank" rel="noopener noreferrer">
                         <img src="./assets/images/NITM.gif"
-                             alt="National Institute of Technology Meghalaya Logo">
+                             alt="NIT Meghalaya Logo">
                     </a>
                 </div>
 
@@ -526,11 +598,17 @@
         </div>
 
 
-        <!-- 3. NIST UNIVERSITY : MAY 2013 - JULY 2021 -->
+        <!-- ===================================
+             STAGE 2: 2013 AND 2012
+        ==================================== -->
 
-        <div class="timeline-entry left">
+        <div class="timeline-stage">
 
-            <div class="timeline-card">
+            <span class="road-marker"></span>
+
+            <!-- NIST UNIVERSITY -->
+
+            <div class="timeline-card left-card">
 
                 <div class="timeline-logo">
                     <a href="https://nist.edu/"
@@ -584,14 +662,10 @@
 
             </div>
 
-        </div>
 
+            <!-- C V RAMAN GLOBAL UNIVERSITY -->
 
-        <!-- 4. C V RAMAN GLOBAL UNIVERSITY : AUG 2012 - MAY 2013 -->
-
-        <div class="timeline-entry right">
-
-            <div class="timeline-card">
+            <div class="timeline-card right-card">
 
                 <div class="timeline-logo">
                     <a href="https://cgu-odisha.ac.in/"
@@ -648,11 +722,17 @@
         </div>
 
 
-        <!-- 5. VIGNAN INSTITUTE : MAY 2010 - JULY 2012 -->
+        <!-- ===================================
+             STAGE 3: 2010
+        ==================================== -->
 
-        <div class="timeline-entry left">
+        <div class="timeline-stage last-stage">
 
-            <div class="timeline-card">
+            <span class="road-marker"></span>
+
+            <!-- VIGNAN INSTITUTE -->
+
+            <div class="timeline-card left-card">
 
                 <div class="timeline-logo">
                     <a href="https://vitam.edu.in/vitam/"
@@ -712,6 +792,10 @@
 </section>
 
 </div>
+     
+
+
+
 
 
 
