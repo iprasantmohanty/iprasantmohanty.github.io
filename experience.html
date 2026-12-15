@@ -682,9 +682,6 @@
 
 
 
-
-
-
 <!-- ================= TEACHING AT GRADUATE LEVEL ================= -->
 <section class="ug-teaching" id="ug-teaching">
   <div class="ug-heading">
@@ -1317,10 +1314,40 @@
 
 .ug-table-container {
     width: 100%;
-    overflow-x: auto;
+    max-height: 360px;          /* Limits table height and enables vertical scrolling */
+    overflow-x: auto;           /* Horizontal scrolling on narrow screens */
+    overflow-y: auto;           /* Vertical scrollbar for the complete table */
+    scrollbar-gutter: stable;   /* Keeps the table width steady when scrollbar appears */
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 3px 14px rgba(0, 0, 0, .07);
+    position: relative;
+}
+
+/* Make the table scrollbar easy to see */
+.ug-table-container {
+    scrollbar-width: thin;
+    scrollbar-color: #7d91ad #edf1f6;
+}
+
+.ug-table-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.ug-table-container::-webkit-scrollbar-track {
+    background: #edf1f6;
+    border-radius: 10px;
+}
+
+.ug-table-container::-webkit-scrollbar-thumb {
+    background: #7d91ad;
+    border: 2px solid #edf1f6;
+    border-radius: 10px;
+}
+
+.ug-table-container::-webkit-scrollbar-thumb:hover {
+    background: #263b5e;
 }
 
 .ug-table {
@@ -1457,6 +1484,8 @@
     }
 })();
 </script>
+
+
 
 
 <!-- ================ TEACHING AT POST GRADUATE LEVEL ================ -->
