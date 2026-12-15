@@ -678,9 +678,6 @@
 
 
 
-
-
-
 <!-- ================ TEACHING AT POST GRADUATE LEVEL ================ -->
 
 <div class="section-container pg-teaching">
@@ -724,10 +721,10 @@
           /* Summary Cards */
 
           .pg-teaching .pg-summary {
-            max-width: 1000px;
+            max-width: 1150px;
             margin: 25px auto 30px;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
           }
 
@@ -782,6 +779,46 @@
             font-size: 11px;
             color: #8994a5;
             margin-top: 6px;
+          }
+
+          .pg-teaching .pg-subject-list {
+            margin-top: 12px;
+            text-align: left;
+          }
+
+          .pg-teaching .pg-subject-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0;
+            border-bottom: 1px solid #edf0f5;
+            color: #526176;
+            font-size: 12px;
+            line-height: 1.45;
+          }
+
+          .pg-teaching .pg-subject-item:last-child {
+            border-bottom: none;
+          }
+
+          .pg-teaching .pg-subject-count {
+            flex: 0 0 auto;
+            color: #263449;
+            font-weight: 750;
+            font-variant-numeric: tabular-nums;
+          }
+
+          .pg-teaching .pg-summary-card--subjects {
+            text-align: center;
+          }
+
+          .pg-teaching .pg-summary-card--subjects .pg-subject-list {
+            text-align: left;
+          }
+
+          .pg-teaching .pg-counter {
+            font-variant-numeric: tabular-nums;
           }
 
 
@@ -886,6 +923,7 @@
           @media (max-width: 768px) {
 
             .pg-teaching .pg-summary {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
               gap: 12px;
               margin: 20px auto;
             }
@@ -929,41 +967,44 @@
 
         <div class="pg-summary">
 
-          <!-- Total Students -->
-
+          <!-- Total Student Enrolments -->
           <div class="pg-summary-card" style="--accent:#059669">
-
             <div class="pg-summary-icon">👨‍🎓</div>
-
-            <div class="pg-summary-number">191</div>
-
-            <div class="pg-summary-label">
-              Total Student Enrolments
-            </div>
-
+            <div class="pg-summary-number pg-counter" data-target="191">0</div>
+            <div class="pg-summary-label">Total Student Enrolments</div>
             <div class="pg-summary-note">
-              Across all postgraduate course offerings
+              Cumulative enrolments across all postgraduate course offerings
             </div>
-
           </div>
 
-
-          <!-- Total Teaching Hours -->
-
+          <!-- Total Recorded Teaching Hours -->
           <div class="pg-summary-card" style="--accent:#2563eb">
-
             <div class="pg-summary-icon">📚</div>
-
-            <div class="pg-summary-number">164</div>
-
-            <div class="pg-summary-label">
-              Recorded Teaching Hours
-            </div>
-
+            <div class="pg-summary-number pg-counter" data-target="294">0</div>
+            <div class="pg-summary-label">Recorded Teaching Hours</div>
             <div class="pg-summary-note">
-              Based on available lecture-hour entries
+              Includes theory and laboratory hours wherever both are listed
             </div>
+          </div>
 
+          <!-- Most Frequently Taught Subjects -->
+          <div class="pg-summary-card pg-summary-card--subjects" style="--accent:#7c3aed">
+            <div class="pg-summary-icon">📖</div>
+            <div class="pg-summary-label">Most Frequently Taught Subjects</div>
+            <div class="pg-subject-list">
+              <div class="pg-subject-item">
+                <span>Advanced Database Engineering (Lab)</span>
+                <span class="pg-subject-count pg-counter" data-target="2">0</span><small> times</small>
+              </div>
+              <div class="pg-subject-item">
+                <span>Theory of Computing (Theory)</span>
+                <span class="pg-subject-count pg-counter" data-target="2">0</span><small> times</small>
+              </div>
+              <div class="pg-subject-item">
+                <span>Compiler Design</span>
+                <span class="pg-subject-count pg-counter" data-target="2">0</span><small> times</small>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -1060,7 +1101,7 @@
                 <td>5th. sem., MCA-2015-18</td>
                 <td>2017-18, Odd Sem.</td>
                 <td>27</td>
-                <td></td>
+                <td>45</td>
               </tr>
 
 
@@ -1070,7 +1111,7 @@
                 <td>3rd. sem., MCA-2016-19</td>
                 <td>2017-18, Odd Sem.</td>
                 <td>45</td>
-                <td></td>
+                <td>44</td>
               </tr>
 
 
@@ -1080,7 +1121,7 @@
                 <td>2nd sem., MCA-2015-18</td>
                 <td>2015-16, Even Sem.</td>
                 <td>12</td>
-                <td></td>
+                <td>41</td>
               </tr>
 
 
@@ -1110,10 +1151,48 @@
           color:#8994a5;
           text-align:left;
         ">
-          Note: Recorded teaching hours exclude course entries for which
-          lecture-hour details are not available.
+          Note: Student enrolments are cumulative course-wise enrolments, not unique
+          individuals. 
         </p>
 
+
+
+        <script>
+          (function () {
+            const section = document.querySelector('.pg-teaching');
+            if (!section) return;
+
+            const counters = section.querySelectorAll('.pg-counter');
+            const duration = 1400;
+            const pauseAfterCount = 1800;
+            const pauseAtZero = 350;
+
+            function animateCounter(counter) {
+              const target = Number(counter.getAttribute('data-target')) || 0;
+              const startTime = performance.now();
+
+              function update(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(target * eased).toLocaleString('en-IN');
+
+                if (progress < 1) {
+                  requestAnimationFrame(update);
+                } else {
+                  counter.textContent = target.toLocaleString('en-IN');
+                  setTimeout(() => {
+                    counter.textContent = '0';
+                    setTimeout(() => animateCounter(counter), pauseAtZero);
+                  }, pauseAfterCount);
+                }
+              }
+
+              requestAnimationFrame(update);
+            }
+
+            counters.forEach(animateCounter);
+          })();
+        </script>
 
       </div>
 
@@ -1124,6 +1203,9 @@
 </div>
 
 <!-- ================ END TEACHING AT POST GRADUATE LEVEL ================ -->
+
+
+
 
 
 
