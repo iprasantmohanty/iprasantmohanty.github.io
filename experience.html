@@ -222,129 +222,205 @@
 
         <a class="right carousel-control" href="./publications.html" data-slide="next">›</a>
      </div>
-     <div class="academic-section">
-      <style>
-        .counter {
-          font-size: 64px; /* Increased font size */
-          font-weight: bold;
-          color: #333;
-          margin-top: 50px;
-          position: relative; /* Set position to relative to use ::after pseudo-element */
-          
-          width: 150px; /* Fixed width for the counter */
-          display: inline-block; /* Ensure the "+" sign is displayed on the same line */
-          text-align: center; /* Center the content horizontally */
-        }
-        .counter::after {
-          content: "+"; /* Add "+" sign after the number */
-          font-size: 30px; /* Font size for the plus sign */
-          position: absolute; /* Position the "+" sign relative to the counter */
-          top: 50%; /* Align the "+" sign vertically */
-          left: 100%; /* Position the "+" sign to the right of the counter */
-          transform: translate(-50%, -50%); /* Center the "+" sign horizontally and vertically */
-        }
-        .counter.not-enough::after {
-          content: ""; /* Empty content for counters that don't need the "+" sign */
-        }
-        .subject {
-          font-size: 16px; /* Font size for the subject */
-          color: #666;
-        }
+     
 
-      </style>
-      <table>
-        <tr>
+     
+<section class="academic-dashboard">
 
-          <td>
-            <div class="counter" id="expCounter">12</div>
-           
-          </td>
-          <td>
-            <div class="counter" id="studCounter">2500</div>
-            
-          </td>
-          <td>
-            <div class="counter" id="lectCounter">2100</div>
-           
-          </td>
-          <td>
-            <div class="counter" id="compilerCounter">13</div>
-          
-          </td>
-          <td>
-            <div class="counter not-enough" id="automataCounter">12</div>
-          
-          </td>
-          <td>
-            <div class="counter not-enough" id="progCounter">9</div>
-            
-          </td>
-        </tr>
-        <tr>
+  <style>
+    .academic-dashboard {
+      padding: 35px 15px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #ffffff;
+    }
 
-          <td>
-           
-            <div class="subject">years of Teaching Exprience</div>
-          </td>
-          <td>
-           
-            <div class="subject">students taught</div>
-          </td>
-          <td>
-           
-            <div class="subject">hours of Lectures</div>
-          </td>
-          <td>
-          
-            <div class="subject">times tought Compiler Design</div>
-          </td>
-          <td>
-           
-            <div class="subject">times tought Automata Theory</div>
-          </td>
-          <td>
-            
-            <div class="subject">times tought Programming Languages</div>
-          </td>
-        </tr>
-      </table>
-      <script>
-        // Function to update the counter
-        function updateCounter(elementId, targetCount) {
-          var currentCount = parseInt(document.getElementById(elementId).textContent);
-          var increment = Math.ceil((targetCount - currentCount) / 10);
-          var newCount = currentCount + increment;
-          if (increment > 0 && newCount > targetCount) {
-            newCount = targetCount;
-          } else if (increment < 0 && newCount < targetCount) {
-            newCount = targetCount;
+    .academic-dashboard .dashboard-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #243247;
+      margin-bottom: 30px;
+    }
+
+    .academic-dashboard .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .academic-dashboard .stat-card {
+      background: #ffffff;
+      padding: 25px 20px;
+      border-radius: 14px;
+      border: 1px solid #edf0f5;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.055);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .academic-dashboard .stat-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.11);
+    }
+
+    .academic-dashboard .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .academic-dashboard .stat-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .academic-dashboard .counter {
+      font-size: 43px;
+      font-weight: 750;
+      color: #263449;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .academic-dashboard .counter .plus {
+      font-size: 23px;
+      color: var(--accent);
+      vertical-align: top;
+      margin-left: 3px;
+    }
+
+    .academic-dashboard .stat-label {
+      font-size: 14px;
+      color: #687589;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .academic-dashboard .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .academic-dashboard .counter {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .academic-dashboard .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <h2 class="dashboard-title">Academic Highlights</h2>
+
+  <div class="stats-grid">
+
+    <div class="stat-card" style="--accent:#2563eb">
+      <div class="stat-icon">🎓</div>
+      <div class="counter" data-target="13" data-plus="true">0</div>
+      <div class="stat-label">Years of Teaching Experience</div>
+    </div>
+
+    <div class="stat-card" style="--accent:#059669">
+      <div class="stat-icon">👨‍🎓</div>
+      <div class="counter" data-target="2700" data-plus="true">0</div>
+      <div class="stat-label">Students Taught</div>
+    </div>
+
+    <div class="stat-card" style="--accent:#7c3aed">
+      <div class="stat-icon">📚</div>
+      <div class="counter" data-target="2250" data-plus="true">0</div>
+      <div class="stat-label">Hours of Lectures Delivered</div>
+    </div>
+
+    <div class="stat-card" style="--accent:#ea580c">
+      <div class="stat-icon">💻</div>
+      <div class="counter" data-target="13" data-plus="true">0</div>
+      <div class="stat-label">Times Taught Compiler Design</div>
+    </div>
+
+    <div class="stat-card" style="--accent:#db2777">
+      <div class="stat-icon">🧠</div>
+      <div class="counter" data-target="12" data-plus="false">0</div>
+      <div class="stat-label">Times Taught Automata Theory</div>
+    </div>
+
+    <div class="stat-card" style="--accent:#0d9488">
+      <div class="stat-icon">⌨️</div>
+      <div class="counter" data-target="9" data-plus="false">0</div>
+      <div class="stat-label">Times Taught Programming Languages</div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const dashboard = document.querySelector(
+        '.academic-dashboard'
+      );
+
+      if (!dashboard) return;
+
+      const counters = dashboard.querySelectorAll('.counter');
+
+      function animateCounter(counter) {
+        const target = Number(counter.dataset.target);
+        const showPlus = counter.dataset.plus === 'true';
+        const duration = 1800;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const progress = Math.min(
+            (currentTime - startTime) / duration, 1
+          );
+
+          const easedProgress = 1 - Math.pow(1 - progress, 4);
+          const value = Math.floor(target * easedProgress);
+
+          counter.innerHTML =
+            value.toLocaleString('en-IN') +
+            (showPlus ? '<span class="plus">+</span>' : '');
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
           }
-          document.getElementById(elementId).textContent = newCount;
-          if (newCount !== targetCount) {
-            setTimeout(function() {
-              updateCounter(elementId, targetCount);
-            }, 100);
-          } else {
-            setTimeout(function() {
-              document.getElementById(elementId).textContent = '0'; // Reset the counter to 0
-              setTimeout(function() {
-                updateCounter(elementId, targetCount); // Repeat after 1 seconds
-              }, 1000);
-            }, 1000);
-          }
         }
-      
-        // Initialize counters
-        window.onload = function() {
-          updateCounter('expCounter', 12);
-          updateCounter('studCounter', 2500);
-          updateCounter('lectCounter', 2100);
-          updateCounter('compilerCounter', 13);
-          updateCounter('automataCounter', 12);
-          updateCounter('progCounter', 9);
-        };
-      </script>      
-     </div>
+
+        requestAnimationFrame(update);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+
+        counters.forEach(counter => observer.observe(counter));
+      } else {
+        counters.forEach(animateCounter);
+      }
+    })();
+  </script>
+
+</section>
+
 
 
 
