@@ -58,502 +58,661 @@
 
       <!-- ================= TEACHING EXPERIENCES ================= -->
 
-      <div class="col-sm-8 col-sm-offset-2 section-container-spacer">
-        <div class="text-center">
-          <h1 class="h2">Teaching Experiences</h1>
-          <p>My institute-wise teaching experiences are listed below:</p>
-        </div>
-      </div>
+     
 
 
 <div class="col-md-12">
 
-  <style>
-    /* =========================================
-       TEACHING EXPERIENCE DASHBOARD
-    ========================================= */
+<style>
+/* =========================================
+   TEACHING EXPERIENCE - CHRONOLOGICAL TIMELINE
+   Latest experience appears at the top
+========================================= */
 
-    .teaching-dashboard {
-      max-width: 1150px;
-      margin: 35px auto;
-      padding: 10px 15px 30px;
-      font-family: 'Segoe UI', Arial, sans-serif;
+.academic-timeline-section {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 10px 15px 35px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.timeline-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.timeline-heading h2 {
+    color: #263b5e;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.timeline-heading p {
+    color: #778397;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Main timeline */
+
+.academic-timeline {
+    position: relative;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 5px 0;
+}
+
+/* Central vertical line */
+
+.academic-timeline::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background: #dce5f1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+}
+
+/* Timeline entries */
+
+.timeline-entry {
+    position: relative;
+    width: 50%;
+    padding: 15px 45px;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+}
+
+/* Left and right positioning */
+
+.timeline-entry.left {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-entry.right {
+    left: 50%;
+    text-align: left;
+}
+
+/* Timeline markers */
+
+.timeline-entry::before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ffffff;
+    border: 4px solid #49688f;
+    border-radius: 50%;
+    top: 38px;
+    z-index: 2;
+    box-sizing: content-box;
+}
+
+.timeline-entry.left::before {
+    right: -11px;
+}
+
+.timeline-entry.right::before {
+    left: -11px;
+}
+
+/* Current institution marker */
+
+.timeline-entry.current::before {
+    background: #263b5e;
+    border-color: #263b5e;
+    box-shadow: 0 0 0 5px #e7edf6;
+}
+
+/* Timeline cards */
+
+.timeline-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e7ecf3;
+    border-radius: 13px;
+    padding: 22px 22px 20px;
+    box-shadow: 0 4px 18px rgba(38, 59, 94, 0.07);
+    transition: all 0.25s ease;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(38, 59, 94, 0.13);
+    border-color: #cbd8e9;
+}
+
+/* Highlight current institution */
+
+.timeline-entry.current .timeline-card {
+    border-top: 4px solid #263b5e;
+}
+
+/* Institute logos */
+
+.timeline-logo {
+    height: 75px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.timeline-logo img {
+    max-width: 145px;
+    max-height: 68px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Institute names */
+
+.timeline-institute {
+    color: #263b5e;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+    min-height: 46px;
+    margin-bottom: 6px;
+}
+
+.timeline-institute a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.timeline-institute a:hover {
+    color: #2563eb;
+}
+
+.timeline-subtitle {
+    color: #8a96a7;
+    font-size: 11.5px;
+    line-height: 1.5;
+    min-height: 32px;
+    margin-bottom: 14px;
+}
+
+/* Designation */
+
+.timeline-designation {
+    display: inline-block;
+    background: #edf3fb;
+    color: #315681;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 650;
+    margin: 0 auto 15px;
+}
+
+/* Details */
+
+.timeline-details {
+    width: 100%;
+    border-top: 1px solid #edf0f5;
+    padding-top: 13px;
+    margin-top: auto;
+    text-align: left;
+}
+
+.timeline-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.timeline-detail-label {
+    color: #8a95a6;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.timeline-detail-value {
+    color: #46556b;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* NIRF rank */
+
+.timeline-rank {
+    display: inline-block;
+    background: #f1f5fb;
+    color: #263b5e;
+    border: 1px solid #e2eaf5;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.timeline-rank-na {
+    color: #9aa3b0;
+    font-weight: 500;
+}
+
+/* Current institution label */
+
+.timeline-current-label {
+    display: inline-block;
+    color: #ffffff;
+    background: #263b5e;
+    font-size: 10px;
+    font-weight: 650;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin: 0 auto 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Responsive tablet layout */
+
+@media screen and (max-width: 992px) {
+
+    .timeline-entry {
+        padding-left: 30px;
+        padding-right: 30px;
     }
 
-    .teaching-dashboard-header {
-      text-align: center;
-      margin-bottom: 30px;
+    .timeline-card {
+        padding: 20px 15px;
     }
 
-    .teaching-dashboard-header h2 {
-      color: #263b5e;
-      font-size: 27px;
-      font-weight: 700;
-      margin-bottom: 9px;
-      letter-spacing: 0.3px;
-    }
+}
 
-    .teaching-dashboard-header p {
-      color: #778397;
-      font-size: 14px;
-      margin: 0;
-    }
+/* Responsive mobile layout */
 
-    /* Dashboard Grid */
+@media screen and (max-width: 768px) {
 
-    .teaching-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    /* Individual Institution Card */
-
-    .teaching-card {
-      position: relative;
-      background: #ffffff;
-      border: 1px solid #e8edf4;
-      border-radius: 13px;
-      padding: 25px 20px 22px;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(35, 55, 85, 0.055);
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 340px;
-    }
-
-    .teaching-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 28px rgba(35, 55, 85, 0.12);
-      border-color: #cbd9ed;
-    }
-
-    /* Logo Area */
-
-    .teaching-logo {
-      height: 90px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 17px;
-    }
-
-    .teaching-logo img {
-      max-width: 145px;
-      max-height: 80px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-    }
-
-    /* Institution Name */
-
-    .teaching-institute-name {
-      color: #263b5e;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.5;
-      min-height: 48px;
-      margin-bottom: 5px;
-    }
-
-    .teaching-institute-name a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .teaching-institute-name a:hover {
-      color: #2563eb;
-    }
-
-    .teaching-institute-subtitle {
-      color: #8994a5;
-      font-size: 11.5px;
-      line-height: 1.5;
-      min-height: 32px;
-      margin-bottom: 15px;
-    }
-
-    /* Designation */
-
-    .teaching-designation {
-      display: inline-block;
-      background: #edf3fb;
-      color: #315681;
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 650;
-      margin-bottom: 15px;
-    }
-
-    /* Experience Details */
-
-    .teaching-detail {
-      width: 100%;
-      border-top: 1px solid #edf0f5;
-      padding-top: 13px;
-      margin-top: auto;
-      text-align: left;
-    }
-
-    .teaching-detail-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .teaching-detail-label {
-      color: #8a95a6;
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-
-    .teaching-detail-value {
-      color: #46556b;
-      font-weight: 600;
-      text-align: right;
-    }
-
-    /* NIRF Rank */
-
-    .teaching-rank {
-      display: inline-block;
-      background: #f2f6fc;
-      color: #263b5e;
-      border: 1px solid #e2eaf5;
-      border-radius: 6px;
-      padding: 4px 9px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .teaching-rank-na {
-      color: #9aa3b0;
-      font-weight: 500;
-    }
-
-    /* Current Institution Highlight */
-
-    .teaching-card.current-institute {
-      border-top: 4px solid #263b5e;
-    }
-
-    /* Responsive Layout */
-
-    @media (max-width: 992px) {
-      .teaching-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .teaching-dashboard {
+    .academic-timeline-section {
         padding: 5px;
-      }
-
-      .teaching-dashboard-header h2 {
-        font-size: 22px;
-      }
-
-      .teaching-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .teaching-card {
-        min-height: 320px;
-      }
     }
 
-  </style>
+    .timeline-heading {
+        margin-bottom: 30px;
+    }
+
+    .timeline-heading h2 {
+        font-size: 23px;
+    }
+
+    .academic-timeline::before {
+        left: 13px;
+        transform: none;
+    }
+
+    .timeline-entry,
+    .timeline-entry.left,
+    .timeline-entry.right {
+        width: 100%;
+        left: 0;
+        padding: 12px 0 12px 43px;
+        text-align: left;
+        margin-bottom: 15px;
+    }
+
+    .timeline-entry.left::before,
+    .timeline-entry.right::before {
+        left: 3px;
+        right: auto;
+        top: 35px;
+    }
+
+    .timeline-card {
+        min-height: 320px;
+        padding: 20px 17px;
+    }
+
+    .timeline-logo {
+        height: 65px;
+    }
+
+    .timeline-logo img {
+        max-height: 58px;
+    }
+
+}
+
+</style>
 
 
-  <section class="teaching-dashboard">
+<section class="academic-timeline-section">
 
-    <div class="teaching-dashboard-header">
-      <h2>Teaching &amp; Academic Experience</h2>
-      <p>Academic and research experience across reputed institutions</p>
+    <div class="timeline-heading">
+        <h2>Teaching &amp; Academic Experience</h2>
+        <p>My academic and professional journey</p>
     </div>
 
 
-    <div class="teaching-grid">
+    <div class="academic-timeline">
 
 
-      <!-- SRM UNIVERSITY AP -->
+        <!-- 1. SRM UNIVERSITY AP : JAN 2025 - PRESENT -->
 
-      <div class="teaching-card current-institute">
+        <div class="timeline-entry left current">
 
-        <div class="teaching-logo">
-          <a href="https://srmap.edu.in/" target="_blank"
-             rel="noopener noreferrer">
-            <img src="./assets/images/SRMAP-Logo.png"
-                 alt="SRM University AP Logo">
-          </a>
-        </div>
+            <div class="timeline-card">
 
-        <div class="teaching-institute-name">
-          <a href="https://srmap.edu.in/" target="_blank"
-             rel="noopener noreferrer">
-            SRM University AP
-          </a>
-        </div>
+                <div class="timeline-current-label">
+                    Current Institution
+                </div>
 
-        <div class="teaching-institute-subtitle">
-          Andhra Pradesh
-        </div>
+                <div class="timeline-logo">
+                    <a href="https://srmap.edu.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/images/SRMAP-Logo.png"
+                             alt="SRM University AP Logo">
+                    </a>
+                </div>
 
-        <div class="teaching-designation">
-          Assistant Professor
-        </div>
+                <div class="timeline-institute">
+                    <a href="https://srmap.edu.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        SRM University AP
+                    </a>
+                </div>
 
-        <div class="teaching-detail">
+                <div class="timeline-subtitle">
+                    Andhra Pradesh
+                </div>
 
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Duration</span>
-            <span class="teaching-detail-value">Jan 2025 -</span>
-          </div>
+                <div class="timeline-designation">
+                    Assistant Professor
+                </div>
 
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Affiliation</span>
-            <span class="teaching-detail-value">
-              Andhra Pradesh State University
-            </span>
-          </div>
+                <div class="timeline-details">
 
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Best NIRF Rank</span>
-            <span class="teaching-detail-value teaching-rank-na">--</span>
-          </div>
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Duration</span>
+                        <span class="timeline-detail-value">
+                            Jan 2025 - Present
+                        </span>
+                    </div>
 
-        </div>
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Affiliation</span>
+                        <span class="timeline-detail-value">
+                            Andhra Pradesh State University
+                        </span>
+                    </div>
 
-      </div>
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Best NIRF Rank</span>
+                        <span class="timeline-detail-value timeline-rank-na">
+                            --
+                        </span>
+                    </div>
 
+                </div>
 
-      <!-- NIT MEGHALAYA -->
-
-      <div class="teaching-card">
-
-        <div class="teaching-logo">
-          <a href="https://www.nitm.ac.in/" target="_blank"
-             rel="noopener noreferrer">
-            <img src="./assets/images/NITM.gif"
-                 alt="National Institute of Technology Meghalaya Logo">
-          </a>
-        </div>
-
-        <div class="teaching-institute-name">
-          <a href="https://www.nitm.ac.in/" target="_blank"
-             rel="noopener noreferrer">
-            National Institute of Technology Meghalaya
-          </a>
-        </div>
-
-        <div class="teaching-institute-subtitle">
-          Meghalaya, India
-        </div>
-
-        <div class="teaching-designation">
-          Full-time Research Scholar
-        </div>
-
-        <div class="teaching-detail">
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Duration</span>
-            <span class="teaching-detail-value">July 2021 - Dec 2024</span>
-          </div>
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Institution</span>
-            <span class="teaching-detail-value">Autonomous, Govt. of India</span>
-          </div>
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Best NIRF Rank</span>
-            <span class="teaching-detail-value">
-              <span class="teaching-rank">57</span>
-            </span>
-          </div>
+            </div>
 
         </div>
 
-      </div>
 
+        <!-- 2. NIT MEGHALAYA : JULY 2021 - DEC 2024 -->
 
-      <!-- NIST UNIVERSITY -->
+        <div class="timeline-entry right">
 
-      <div class="teaching-card">
+            <div class="timeline-card">
 
-        <div class="teaching-logo">
-          <a href="https://nist.edu/" target="_blank"
-             rel="noopener noreferrer">
-            <img src="./assets/images/Nist.berhampur.logo.jpg"
-                 alt="NIST University Logo">
-          </a>
-        </div>
+                <div class="timeline-logo">
+                    <a href="https://www.nitm.ac.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/images/NITM.gif"
+                             alt="National Institute of Technology Meghalaya Logo">
+                    </a>
+                </div>
 
-        <div class="teaching-institute-name">
-          <a href="https://nist.edu/" target="_blank"
-             rel="noopener noreferrer">
-            NIST University
-          </a>
-        </div>
+                <div class="timeline-institute">
+                    <a href="https://www.nitm.ac.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        National Institute of Technology Meghalaya
+                    </a>
+                </div>
 
-        <div class="teaching-institute-subtitle">
-          Berhampur, Odisha
-          <br>
-          Formerly National Institute of Science and Technology
-        </div>
+                <div class="timeline-subtitle">
+                    Meghalaya, India
+                </div>
 
-        <div class="teaching-designation">
-          Assistant Professor
-        </div>
+                <div class="timeline-designation">
+                    Full-time Research Scholar
+                </div>
 
-        <div class="teaching-detail">
+                <div class="timeline-details">
 
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Duration</span>
-            <span class="teaching-detail-value">May 2013 - July 2021</span>
-          </div>
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Duration</span>
+                        <span class="timeline-detail-value">
+                            July 2021 - Dec 2024
+                        </span>
+                    </div>
 
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Affiliation</span>
-            <span class="teaching-detail-value">
-              Autonomous (Formerly BPUT, Odisha)
-            </span>
-          </div>
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Institution</span>
+                        <span class="timeline-detail-value">
+                            Autonomous, Govt. of India
+                        </span>
+                    </div>
 
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Best NIRF Rank</span>
-            <span class="teaching-detail-value">
-              <span class="teaching-rank">69</span>
-            </span>
-          </div>
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Best NIRF Rank</span>
+                        <span class="timeline-detail-value">
+                            <span class="timeline-rank">57</span>
+                        </span>
+                    </div>
 
-        </div>
+                </div>
 
-      </div>
-
-
-      <!-- C V RAMAN GLOBAL UNIVERSITY -->
-
-      <div class="teaching-card">
-
-        <div class="teaching-logo">
-          <a href="https://cgu-odisha.ac.in/" target="_blank"
-             rel="noopener noreferrer">
-            <img src="./assets/images/C._V._Raman_Global_University_Logo.png"
-                 alt="C V Raman Global University Logo">
-          </a>
-        </div>
-
-        <div class="teaching-institute-name">
-          <a href="https://cgu-odisha.ac.in/" target="_blank"
-             rel="noopener noreferrer">
-            C V Raman Global University
-          </a>
-        </div>
-
-        <div class="teaching-institute-subtitle">
-          Bhubaneswar, Odisha
-          <br>
-          Formerly C V Raman College of Engineering
-        </div>
-
-        <div class="teaching-designation">
-          Assistant Professor
-        </div>
-
-        <div class="teaching-detail">
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Duration</span>
-            <span class="teaching-detail-value">Aug 2012 - May 2013</span>
-          </div>
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Affiliation</span>
-            <span class="teaching-detail-value">
-              Autonomous (Formerly BPUT, Odisha)
-            </span>
-          </div>
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Best NIRF Rank</span>
-            <span class="teaching-detail-value">
-              <span class="teaching-rank">74</span>
-            </span>
-          </div>
+            </div>
 
         </div>
 
-      </div>
 
+        <!-- 3. NIST UNIVERSITY : MAY 2013 - JULY 2021 -->
 
-      <!-- VIGNAN INSTITUTE -->
+        <div class="timeline-entry left">
 
-      <div class="teaching-card">
+            <div class="timeline-card">
 
-        <div class="teaching-logo">
-          <a href="https://vitam.edu.in/vitam/" target="_blank"
-             rel="noopener noreferrer">
-            <img src="./assets/images/vlogo.gif"
-                 alt="Vignan Institute of Technology and Management Logo">
-          </a>
+                <div class="timeline-logo">
+                    <a href="https://nist.edu/"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/images/Nist.berhampur.logo.jpg"
+                             alt="NIST University Logo">
+                    </a>
+                </div>
+
+                <div class="timeline-institute">
+                    <a href="https://nist.edu/"
+                       target="_blank" rel="noopener noreferrer">
+                        NIST University
+                    </a>
+                </div>
+
+                <div class="timeline-subtitle">
+                    Berhampur, Odisha
+                    <br>
+                    Formerly National Institute of Science and Technology
+                </div>
+
+                <div class="timeline-designation">
+                    Assistant Professor
+                </div>
+
+                <div class="timeline-details">
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Duration</span>
+                        <span class="timeline-detail-value">
+                            May 2013 - July 2021
+                        </span>
+                    </div>
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Affiliation</span>
+                        <span class="timeline-detail-value">
+                            Autonomous (Formerly BPUT, Odisha)
+                        </span>
+                    </div>
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Best NIRF Rank</span>
+                        <span class="timeline-detail-value">
+                            <span class="timeline-rank">69</span>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="teaching-institute-name">
-          <a href="https://vitam.edu.in/vitam/" target="_blank"
-             rel="noopener noreferrer">
-            Vignan Institute of Technology and Management
-          </a>
+
+        <!-- 4. C V RAMAN GLOBAL UNIVERSITY : AUG 2012 - MAY 2013 -->
+
+        <div class="timeline-entry right">
+
+            <div class="timeline-card">
+
+                <div class="timeline-logo">
+                    <a href="https://cgu-odisha.ac.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/images/C._V._Raman_Global_University_Logo.png"
+                             alt="C V Raman Global University Logo">
+                    </a>
+                </div>
+
+                <div class="timeline-institute">
+                    <a href="https://cgu-odisha.ac.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        C V Raman Global University
+                    </a>
+                </div>
+
+                <div class="timeline-subtitle">
+                    Bhubaneswar, Odisha
+                    <br>
+                    Formerly C V Raman College of Engineering
+                </div>
+
+                <div class="timeline-designation">
+                    Assistant Professor
+                </div>
+
+                <div class="timeline-details">
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Duration</span>
+                        <span class="timeline-detail-value">
+                            Aug 2012 - May 2013
+                        </span>
+                    </div>
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Affiliation</span>
+                        <span class="timeline-detail-value">
+                            Autonomous (Formerly BPUT, Odisha)
+                        </span>
+                    </div>
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Best NIRF Rank</span>
+                        <span class="timeline-detail-value">
+                            <span class="timeline-rank">74</span>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="teaching-institute-subtitle">
-          Brahmapur, Odisha
+
+        <!-- 5. VIGNAN INSTITUTE : MAY 2010 - JULY 2012 -->
+
+        <div class="timeline-entry left">
+
+            <div class="timeline-card">
+
+                <div class="timeline-logo">
+                    <a href="https://vitam.edu.in/vitam/"
+                       target="_blank" rel="noopener noreferrer">
+                        <img src="./assets/images/vlogo.gif"
+                             alt="Vignan Institute of Technology and Management Logo">
+                    </a>
+                </div>
+
+                <div class="timeline-institute">
+                    <a href="https://vitam.edu.in/vitam/"
+                       target="_blank" rel="noopener noreferrer">
+                        Vignan Institute of Technology and Management
+                    </a>
+                </div>
+
+                <div class="timeline-subtitle">
+                    Brahmapur, Odisha
+                </div>
+
+                <div class="timeline-designation">
+                    Lecturer
+                </div>
+
+                <div class="timeline-details">
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Duration</span>
+                        <span class="timeline-detail-value">
+                            May 2010 - July 2012
+                        </span>
+                    </div>
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Affiliation</span>
+                        <span class="timeline-detail-value">
+                            BPUT, Odisha
+                        </span>
+                    </div>
+
+                    <div class="timeline-detail-row">
+                        <span class="timeline-detail-label">Best NIRF Rank</span>
+                        <span class="timeline-detail-value timeline-rank-na">
+                            --
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-
-        <div class="teaching-designation">
-          Lecturer
-        </div>
-
-        <div class="teaching-detail">
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Duration</span>
-            <span class="teaching-detail-value">May 2010 - July 2012</span>
-          </div>
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Affiliation</span>
-            <span class="teaching-detail-value">BPUT, Odisha</span>
-          </div>
-
-          <div class="teaching-detail-row">
-            <span class="teaching-detail-label">Best NIRF Rank</span>
-            <span class="teaching-detail-value teaching-rank-na">--</span>
-          </div>
-
-        </div>
-
-      </div>
 
 
     </div>
 
-  </section>
+</section>
 
 </div>
+
 
 
       <!-- ================= ACADEMIC HIGHLIGHTS ================= -->
