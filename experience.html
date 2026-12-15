@@ -992,18 +992,26 @@
             <div class="pg-summary-icon">📖</div>
             <div class="pg-summary-label">Most Frequently Taught Subjects</div>
             <div class="pg-subject-list">
-              <div class="pg-subject-item">
-                <span>Advanced Database Engineering (Lab)</span>
-                <span class="pg-subject-count pg-counter"><span data-target="2">0</span><small> times</small></span>
-              </div>
-              <div class="pg-subject-item">
-                <span>Theory of Computing (Theory)</span>
-                <span class="pg-subject-count pg-counter"><span data-target="2">0</span><small> times</small></span>
-              </div>
-              <div class="pg-subject-item">
-                <span>Compiler Design</span>
-                <span class="pg-subject-count pg-counter"><span data-target="2">0</span><small> times</small></span>
-              </div>
+            <div class="pg-subject-item">
+    <span>Advanced Database Engineering (Lab)</span>
+    <span class="pg-subject-count">
+        <span class="pg-counter" data-target="2">0</span>
+        <small> times</small>
+    </span>
+</div>
+
+<div class="pg-subject-item">
+    <span>Theory of Computing (Theory)</span>
+    <span class="pg-subject-count">
+        <span class="pg-counter" data-target="2">0</span>
+        <small> times</small>
+    </span>
+</div>
+
+<div class="pg-subject-item">
+    <span>Compiler Design</span>
+    <span class="pg-counter pg-subject-count" data-target="2">0</span>
+</div>
             </div>
           </div>
 
@@ -1157,42 +1165,64 @@
 
 
 
-        <script>
-          (function () {
-            const section = document.querySelector('.pg-teaching');
-            if (!section) return;
+   <script>
+(function () {
 
-            const counters = section.querySelectorAll('.pg-counter');
-            const duration = 1400;
-            const pauseAfterCount = 1800;
-            const pauseAtZero = 350;
+    const section = document.querySelector('.pg-teaching');
 
-            function animateCounter(counter) {
-              const target = Number(counter.getAttribute('data-target')) || 0;
-              const startTime = performance.now();
+    if (!section) return;
 
-              function update(now) {
-                const progress = Math.min((now - startTime) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                counter.textContent = Math.floor(target * eased).toLocaleString('en-IN');
+    // Select only elements having both classes and data-target
+    const counters = section.querySelectorAll('.pg-counter[data-target]');
 
-                if (progress < 1) {
-                  requestAnimationFrame(update);
-                } else {
-                  counter.textContent = target.toLocaleString('en-IN');
-                  setTimeout(() => {
+    const duration = 1400;
+    const pauseAfterCount = 1800;
+    const pauseAtZero = 350;
+
+    function animateCounter(counter) {
+
+        const target = Number(counter.getAttribute('data-target')) || 0;
+        const startTime = performance.now();
+
+        function update(now) {
+
+            const progress = Math.min((now - startTime) / duration, 1);
+
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            counter.textContent =
+                Math.floor(target * eased).toLocaleString('en-IN');
+
+            if (progress < 1) {
+
+                requestAnimationFrame(update);
+
+            } else {
+
+                counter.textContent = target.toLocaleString('en-IN');
+
+                setTimeout(function () {
+
                     counter.textContent = '0';
-                    setTimeout(() => animateCounter(counter), pauseAtZero);
-                  }, pauseAfterCount);
-                }
-              }
 
-              requestAnimationFrame(update);
+                    setTimeout(function () {
+                        animateCounter(counter);
+                    }, pauseAtZero);
+
+                }, pauseAfterCount);
+
             }
+        }
 
-            counters.forEach(animateCounter);
-          })();
-        </script>
+        requestAnimationFrame(update);
+    }
+
+    counters.forEach(function (counter) {
+        animateCounter(counter);
+    });
+
+})();
+</script>
 
       </div>
 
