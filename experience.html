@@ -680,199 +680,451 @@
 
 
 
-<!--Teaching at Graduate Level-->
-<div class="section-container">
+
+<!-- ================ TEACHING AT POST GRADUATE LEVEL ================ -->
+
+<div class="section-container pg-teaching">
+
   <div class="container">
+
     <div class="row">
-      
+
+      <!-- Section Heading -->
+
       <div class="col-sm-8 col-sm-offset-2 section-container-spacer">
-        <div class="text-center">
+        <div class="text-center pg-heading">
           <h1 class="h2">Teaching at Post Graduate Level</h1>
           <p>My semester-wise teaching experiences at post graduate level are listed below:</p>
         </div>
       </div>
 
+
       <div class="col-md-12">
-     
-      <div id="myCarousel" class="carousel slide projects-carousel">
-        <!-- Carousel items -->
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Teaching Experiences</title>
-            <style>
-                .academic-section {
-                    font-family: Arial, sans-serif;
-                    max-width: 1000px;
-                    margin: 20px auto;
-                    padding: 20px;
-                    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-                    overflow-x: auto;
-                    max-height: 400px; /* Adjust this according to your needs */
-                }
-        
-                .academic-section table {
-                    width: 100%;
-                    border-collapse: collapse;
-                    margin-top: 20px;
-                }
-        
-                .academic-section th, .academic-section td {
-                    border: 1px solid #ddd;
-                    padding: 8px;
-                    text-align: left;
-                }
-        
-                .academic-section th {
-                    background-color: #f2f2f2;
-                    position: sticky;
-                    top: 0;
-                    z-index: 100;
-                }
-        
-                .academic-section td {
-                    background-color: #fff;
-                }
-                .academic-section tr:nth-child(even) td {
-                    background-color: #f5f5f5; /* Set a different color for odd rows */
-                }
-                .academic-section tr:hover td {background-color: #D6EEEE;}
-                  /* Style for the table container */
-                /* Hide scrollbar for thead */
-                #academic-section table thead {
-                    display: block;
-                }
 
-                #academic-section table thead tr {
-                    display: table;
-                    width: 100%;
-                }
+        <style>
 
-                #academic-section table thead th {
-                    width: auto;
-                }
+          /* Main Section */
 
-                #academic-section table tbody {
-                    display: block;
-                    overflow-y: auto;
-                    max-height: 300px; /* Adjust this according to your needs */
-                }
-            </style>
-        </head>
-        <body>
-            <div class="academic-section">
-                <table>
-                    <!-- Header Row -->
-                    <thead>
-                    <tr>
-                      <th>Sl. No.</th>
-                      <th>Subject (Theory / Lab)</th> 
-                      <th>Batch</th> 
-                      <th>Session</th>
-                      
-                      <th>Class Strength (All Sections)</th>
-                      <th>Total Lectures (Theory + Lab) (Hr)</th>
+          .pg-teaching {
+            font-family: 'Segoe UI', Arial, sans-serif;
+          }
 
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td colspan="6"><strong>National Institute of Technology Meghalaya</strong></td>
-                    </tr>
-                    <tr>
-                      <td>2</td>
-                      <td>Advanced Database engineering (Lab)</td>
-                      <td>1st sem., M.Tech-2024-26</td>
-                      <td>2024-25, Odd Sem.</td>
-                      <td>24</td>
-                      <td>12</td>
-                    </tr>
-                    <tr>
-                      <td>1</td>
-                      <td>Advanced Database engineering (Lab)</td>
-                      <td>1st sem., M.Tech-2023-25</td>
-                      <td>2023-24, Odd Sem.</td>
-                      <td>11</td>
-                      <td>12</td>
-                    </tr>
-                    <tr>
-                      <td colspan="6"><strong>National Institute of Science and Technology, Brahmapur, Odisha</strong></td>
-                    </tr>
-                    <tr>
-                      <td>6</td>
-                      <td>Python Programming (Theory)</td>
-                      <td>4th sem., MCA-2019-21</td>
-                      <td>2020-21, Even Sem.</td>
-                      <td>27</td>
-                      <td>41</td>
-                    </tr>
-                    <tr>
-                      <td>5</td>
-                      <td>Compiler Design (Theory + Lab)</td>
-                      <td>4th sem., MCA-2017-20</td>
-                      <td>2018-19, Even Sem.</td>
-                      <td>39</td>
-                      <td>43 + 14</td>
-                    </tr>
-                    <tr>
-                      <td>4</td>
-                      <td>Distributed System (Theory)</td>
-                      <td>5th. sem., MCA-2015-18</td>
-                      <td>2017-18, Odd Sem.</td>
-                      <td>27</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>3</td>
-                      <td>Theory of Computing (Theory)</td>
-                      <td>3rd. sem., MCA-2016-19</td>
-                      <td>2017-18, Odd Sem.</td>
-                      <td>45</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>2</td>
-                      <td>Theory of Computing (Theory)</td>
-                      <td>2nd sem., MCA-2015-18</td>
-                      <td>2015-16, Even Sem.</td>
-                      <td>12</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>1</td>
-                      <td>Compiler Construction (Theory)</td>
-                      <td>2nd sem., M.Tech(CSE)-2015-17</td>
-                      <td>2015-16, Even Sem.</td>
-                      <td>06</td>
-                      <td>42</td>
-                    </tr>
-                
-                    
-                  </tbody>
-                </table>
+          .pg-teaching .pg-heading h1 {
+            color: #243247;
+            font-weight: 700;
+            margin-bottom: 12px;
+          }
+
+          .pg-teaching .pg-heading p {
+            color: #687589;
+            font-size: 15px;
+          }
+
+
+          /* Summary Cards */
+
+          .pg-teaching .pg-summary {
+            max-width: 1000px;
+            margin: 25px auto 30px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+          }
+
+          .pg-teaching .pg-summary-card {
+            position: relative;
+            background: #ffffff;
+            padding: 23px 25px;
+            border-radius: 14px;
+            border: 1px solid #edf0f5;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.055);
+            text-align: center;
+            transition: all 0.3s ease;
+            overflow: hidden;
+          }
+
+          .pg-teaching .pg-summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+          }
+
+          .pg-teaching .pg-summary-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+          }
+
+          .pg-teaching .pg-summary-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+          }
+
+          .pg-teaching .pg-summary-number {
+            font-size: 40px;
+            font-weight: 750;
+            color: #263449;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+          }
+
+          .pg-teaching .pg-summary-label {
+            font-size: 14px;
+            color: #687589;
+            font-weight: 500;
+          }
+
+          .pg-teaching .pg-summary-note {
+            font-size: 11px;
+            color: #8994a5;
+            margin-top: 6px;
+          }
+
+
+          /* Table Container */
+
+          .pg-teaching .pg-table-container {
+            max-width: 1150px;
+            margin: 0 auto 25px;
+            background: #ffffff;
+            border: 1px solid #edf0f5;
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.06);
+            overflow: auto;
+            max-height: 450px;
+          }
+
+
+          /* Table */
+
+          .pg-teaching .pg-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0;
+          }
+
+
+          /* Table Header */
+
+          .pg-teaching .pg-table thead th {
+            background: #263b5e !important;
+            color: #ffffff !important;
+            padding: 17px 13px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            vertical-align: middle;
+            border: none;
+            border-bottom: 2px solid #1d2d49;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+          }
+
+
+          /* Table Data */
+
+          .pg-teaching .pg-table tbody td {
+            padding: 14px 13px;
+            font-size: 13px;
+            color: #526176;
+            text-align: center;
+            vertical-align: middle;
+            border: none;
+            border-bottom: 1px solid #edf0f5;
+            background: #ffffff;
+            line-height: 1.6;
+          }
+
+
+          /* Alternating Rows */
+
+          .pg-teaching .pg-table tbody tr:nth-child(even):not(.pg-institute-row) td {
+            background: #f8fafc;
+          }
+
+
+          /* Hover Effect */
+
+          .pg-teaching .pg-table tbody tr:not(.pg-institute-row):hover td {
+            background: #eef5ff;
+            transition: background 0.25s ease;
+          }
+
+
+          /* Institute Group Rows */
+
+          .pg-teaching .pg-table .pg-institute-row td {
+            background: #edf3ff !important;
+            color: #263b5e !important;
+            font-weight: 700;
+            font-size: 13px;
+            text-align: left;
+            padding: 13px 18px;
+            border-left: 4px solid #2563eb;
+            border-bottom: 1px solid #dce6f5;
+          }
+
+
+          /* First Column */
+
+          .pg-teaching .pg-table tbody tr:not(.pg-institute-row) td:first-child {
+            font-weight: 600;
+            color: #334b6b;
+          }
+
+
+          /* Responsive Design */
+
+          @media (max-width: 768px) {
+
+            .pg-teaching .pg-summary {
+              gap: 12px;
+              margin: 20px auto;
+            }
+
+            .pg-teaching .pg-summary-card {
+              padding: 20px 12px;
+            }
+
+            .pg-teaching .pg-summary-number {
+              font-size: 32px;
+            }
+
+            .pg-teaching .pg-summary-label {
+              font-size: 12px;
+            }
+
+            .pg-teaching .pg-table-container {
+              margin: 15px 0;
+              max-height: 400px;
+            }
+
+          }
+
+
+          @media (max-width: 480px) {
+
+            .pg-teaching .pg-summary {
+              grid-template-columns: 1fr;
+            }
+
+            .pg-teaching .pg-heading h1 {
+              font-size: 24px;
+            }
+
+          }
+
+        </style>
+
+
+        <!-- Summary Statistics -->
+
+        <div class="pg-summary">
+
+          <!-- Total Students -->
+
+          <div class="pg-summary-card" style="--accent:#059669">
+
+            <div class="pg-summary-icon">👨‍🎓</div>
+
+            <div class="pg-summary-number">191</div>
+
+            <div class="pg-summary-label">
+              Total Student Enrolments
             </div>
-        </body>
-        </html>
-        
 
-        <!--/carousel-inner
-        <a class="left carousel-control" href="./academics.html" data-slide="prev">‹</a>
+            <div class="pg-summary-note">
+              Across all postgraduate course offerings
+            </div>
 
-        <a class="right carousel-control" href="./publications.html" data-slide="next">›</a>-->
-     </div>
+          </div>
 
 
+          <!-- Total Teaching Hours -->
 
-    <!--/myCarousel-->
+          <div class="pg-summary-card" style="--accent:#2563eb">
+
+            <div class="pg-summary-icon">📚</div>
+
+            <div class="pg-summary-number">164</div>
+
+            <div class="pg-summary-label">
+              Recorded Teaching Hours
+            </div>
+
+            <div class="pg-summary-note">
+              Based on available lecture-hour entries
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Postgraduate Teaching Table -->
+
+        <div class="pg-table-container">
+
+          <table class="pg-table">
+
+            <thead>
+
+              <tr>
+                <th>Sl. No.</th>
+
+                <th>Subject (Theory / Lab)</th>
+
+                <th>Batch</th>
+
+                <th>Session</th>
+
+                <th>Class Strength (All Sections)</th>
+
+                <th>Total Lectures (Theory + Lab) (Hr)</th>
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <!-- NIT Meghalaya -->
+
+              <tr class="pg-institute-row">
+                <td colspan="6">
+                  National Institute of Technology Meghalaya
+                </td>
+              </tr>
+
+
+              <tr>
+                <td>2</td>
+                <td>Advanced Database engineering (Lab)</td>
+                <td>1st sem., M.Tech-2024-26</td>
+                <td>2024-25, Odd Sem.</td>
+                <td>24</td>
+                <td>12</td>
+              </tr>
+
+
+              <tr>
+                <td>1</td>
+                <td>Advanced Database engineering (Lab)</td>
+                <td>1st sem., M.Tech-2023-25</td>
+                <td>2023-24, Odd Sem.</td>
+                <td>11</td>
+                <td>12</td>
+              </tr>
+
+
+              <!-- NIST -->
+
+              <tr class="pg-institute-row">
+                <td colspan="6">
+                  National Institute of Science and Technology, Brahmapur, Odisha
+                </td>
+              </tr>
+
+
+              <tr>
+                <td>6</td>
+                <td>Python Programming (Theory)</td>
+                <td>4th sem., MCA-2019-21</td>
+                <td>2020-21, Even Sem.</td>
+                <td>27</td>
+                <td>41</td>
+              </tr>
+
+
+              <tr>
+                <td>5</td>
+                <td>Compiler Design (Theory + Lab)</td>
+                <td>4th sem., MCA-2017-20</td>
+                <td>2018-19, Even Sem.</td>
+                <td>39</td>
+                <td>43 + 14</td>
+              </tr>
+
+
+              <tr>
+                <td>4</td>
+                <td>Distributed System (Theory)</td>
+                <td>5th. sem., MCA-2015-18</td>
+                <td>2017-18, Odd Sem.</td>
+                <td>27</td>
+                <td></td>
+              </tr>
+
+
+              <tr>
+                <td>3</td>
+                <td>Theory of Computing (Theory)</td>
+                <td>3rd. sem., MCA-2016-19</td>
+                <td>2017-18, Odd Sem.</td>
+                <td>45</td>
+                <td></td>
+              </tr>
+
+
+              <tr>
+                <td>2</td>
+                <td>Theory of Computing (Theory)</td>
+                <td>2nd sem., MCA-2015-18</td>
+                <td>2015-16, Even Sem.</td>
+                <td>12</td>
+                <td></td>
+              </tr>
+
+
+              <tr>
+                <td>1</td>
+                <td>Compiler Construction (Theory)</td>
+                <td>2nd sem., M.Tech(CSE)-2015-17</td>
+                <td>2015-16, Even Sem.</td>
+                <td>06</td>
+                <td>42</td>
+              </tr>
+
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+        <!-- Note about calculated teaching hours -->
+
+        <p style="
+          max-width:1150px;
+          margin:10px auto 25px;
+          font-size:12px;
+          color:#8994a5;
+          text-align:left;
+        ">
+          Note: Recorded teaching hours exclude course entries for which
+          lecture-hour details are not available.
+        </p>
+
+
+      </div>
+
     </div>
 
-
-
-    </div>
   </div>
+
 </div>
+
+<!-- ================ END TEACHING AT POST GRADUATE LEVEL ================ -->
+
 
 <!--Teaching at Graduate Level-->
 
