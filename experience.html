@@ -17,7 +17,48 @@
 
   <title>Prasant Kumar Mohanty</title>  
 
-<link href="./main.3f6952e4.css" rel="stylesheet"></head>
+<link href="./main.3f6952e4.css" rel="stylesheet">
+<style>
+/* Consistent typography and accessible contrast across the experience page */
+:root {
+    --page-font: "Inter", "Segoe UI", Arial, sans-serif;
+}
+html, body, button, input, select, textarea {
+    font-family: var(--page-font) !important;
+}
+body {
+    color: #263b55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, h5, h6,
+.navbar, .nav, .dashboard-title, .ug-heading h2, .pg-heading h1 {
+    font-family: var(--page-font) !important;
+    color: #17345c;
+    font-weight: 800;
+    letter-spacing: -.25px;
+}
+p, li, td, th, label, .stat-label, .ug-summary-label,
+.ug-summary-note, .ug-subject-name, .pg-summary-label,
+.pg-summary-note, .pg-subject-item {
+    color: #344b68;
+}
+.navbar .nav > li > a {
+    font-weight: 650;
+}
+.academic-dashboard .dashboard-title,
+.ug-heading h2, .pg-heading h1 {
+    color: #17345c !important;
+    font-weight: 800 !important;
+}
+.academic-dashboard .stat-label,
+.ug-heading p, .pg-heading p,
+.ug-summary-label, .pg-summary-label {
+    color: #344b68 !important;
+}
+</style>
+
+</head>
 
 <body class="">
 <div id="site-border-left"></div>
@@ -62,37 +103,36 @@
 <div class="col-md-12">
 
 <style>
-/* =============================================
-   COMPACT ZIGZAG ACADEMIC HIGHWAY TIMELINE
-============================================= */
-
+/* Teaching & Academic Experience: interactive book-cover timeline */
 .academic-timeline-section {
+    --timeline-ink: #17345c;
+    --timeline-blue: #245db5;
+    --timeline-muted: #40536d;
     max-width: 1150px;
     margin: 30px auto;
     padding: 10px 15px 30px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    overflow: hidden;
+    font-family: inherit;
 }
 
 .timeline-heading {
     text-align: center;
-    margin-bottom: 35px;
+    margin: 0 0 35px;
 }
 
 .timeline-heading h2 {
-    color: #263b5e;
-    font-size: 27px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    color: var(--timeline-ink);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.45px;
+    margin: 0 0 8px;
 }
 
 .timeline-heading p {
-    color: #778397;
+    color: #40536d;
     font-size: 14px;
+    font-weight: 500;
     margin: 0;
 }
-
-/* Main timeline container */
 
 .academic-highway {
     position: relative;
@@ -100,8 +140,6 @@
     margin: 0 auto;
     padding: 5px 0;
 }
-
-/* Central highway */
 
 .academic-highway::before {
     content: '';
@@ -111,14 +149,12 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    background: #263b5e;
-    border-left: 2px solid #506786;
-    border-right: 2px solid #506786;
+    background: #17345c;
+    border-left: 2px solid #496b98;
+    border-right: 2px solid #496b98;
     border-radius: 8px;
     z-index: 0;
 }
-
-/* Dashed highway marking */
 
 .academic-highway::after {
     content: '';
@@ -129,17 +165,10 @@
     left: 50%;
     transform: translateX(-50%);
     background: repeating-linear-gradient(
-        to bottom,
-        #ffffff 0px,
-        #ffffff 12px,
-        transparent 12px,
-        transparent 23px
+        to bottom, #fff 0, #fff 12px, transparent 12px, transparent 23px
     );
     z-index: 1;
-    opacity: 0.9;
 }
-
-/* Each timeline stage contains two cards */
 
 .timeline-stage {
     position: relative;
@@ -147,45 +176,72 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 90px;
     align-items: start;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
     z-index: 2;
 }
 
-/* Individual timeline cards */
-
 .timeline-card {
     position: relative;
-    background: #ffffff;
-    border: 1px solid #e5ebf3;
-    border-radius: 12px;
-    padding: 19px 20px 17px;
-    box-shadow: 0 4px 17px rgba(38, 59, 94, 0.075);
-    transition: all 0.25s ease;
+    box-sizing: border-box;
     min-width: 0;
-    min-height: 305px;
+    min-height: 150px;
+    padding: 16px 20px;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    background: linear-gradient(145deg, #ffffff 0%, #f5f8fd 100%);
+    border: 1px solid #d7e2f0;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(23, 52, 92, .10);
+    transition: min-height .25s ease, box-shadow .25s ease,
+                border-color .25s ease, transform .25s ease;
+    outline: none;
 }
 
-.timeline-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(38, 59, 94, 0.13);
-    border-color: #cbd8e9;
+.timeline-card:hover,
+.timeline-card:focus-visible {
+    border-color: #6d98d1;
+    box-shadow: 0 9px 24px rgba(23, 52, 92, .16);
 }
-
-/* Alternating vertical position */
 
 .timeline-card.right-card {
-    margin-top: 32px;
+    margin-top: 30px;
 }
-
-/* Current institution */
 
 .timeline-card.current-card {
-    border-top: 4px solid #263b5e;
+    border-top: 4px solid #245db5;
 }
 
-/* Card connector lines */
+/* Closed book: only the institutional logo is visible. */
+.timeline-card:not(.is-open) {
+    min-height: 142px;
+    padding: 13px 18px;
+}
+
+.timeline-card:not(.is-open) > :not(.timeline-logo) {
+    display: none !important;
+}
+
+.timeline-card:not(.is-open) .timeline-logo {
+    height: 112px;
+    margin: 0;
+}
+
+.timeline-card:not(.is-open) .timeline-logo img {
+    max-height: 92px;
+    max-width: 180px;
+}
+
+/* Open book: reveal the complete original card. */
+.timeline-card.is-open {
+    min-height: 305px;
+    cursor: default;
+    transform: translateY(-2px);
+    border-color: #8eacd2;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(23, 52, 92, .16);
+}
 
 .timeline-card.left-card::after {
     content: '';
@@ -194,7 +250,7 @@
     right: -46px;
     width: 46px;
     height: 3px;
-    background: #49688f;
+    background: #496b98;
 }
 
 .timeline-card.right-card::before {
@@ -204,10 +260,8 @@
     left: -46px;
     width: 46px;
     height: 3px;
-    background: #49688f;
+    background: #496b98;
 }
-
-/* Timeline junction markers */
 
 .timeline-stage .road-marker {
     position: absolute;
@@ -216,19 +270,17 @@
     top: 30px;
     left: 50%;
     transform: translateX(-50%);
-    border: 3px solid #ffffff;
-    background: #8da3c0;
+    border: 3px solid #fff;
+    background: #8da8ca;
     border-radius: 50%;
     z-index: 4;
-    box-shadow: 0 0 0 2px #49688f;
+    box-shadow: 0 0 0 2px #496b98;
 }
 
 .timeline-stage .road-marker.current-marker {
-    background: #e8c76b;
-    box-shadow: 0 0 0 2px #263b5e;
+    background: #f0c75e;
+    box-shadow: 0 0 0 2px #17345c;
 }
-
-/* Logo */
 
 .timeline-logo {
     width: 100%;
@@ -239,6 +291,14 @@
     margin-bottom: 12px;
 }
 
+.timeline-logo a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
 .timeline-logo img {
     max-width: 135px;
     max-height: 62px;
@@ -247,12 +307,10 @@
     object-fit: contain;
 }
 
-/* Institution name */
-
 .timeline-institute {
-    color: #263b5e;
-    font-size: 15px;
-    font-weight: 700;
+    color: #17345c;
+    font-size: 16px;
+    font-weight: 800;
     line-height: 1.4;
     text-align: center;
     min-height: 42px;
@@ -265,54 +323,49 @@
 }
 
 .timeline-institute a:hover {
-    color: #2563eb;
+    color: #145cc5;
 }
 
 .timeline-subtitle {
-    color: #8994a5;
-    font-size: 11px;
-    line-height: 1.45;
+    color: #40536d;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
     text-align: center;
     min-height: 29px;
     margin-bottom: 10px;
 }
 
-/* Designation */
-
 .timeline-designation {
     display: table;
     align-self: center;
-    background: #edf3fb;
-    color: #315681;
+    background: #e8f0fc;
+    color: #174b91;
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 11.5px;
-    font-weight: 650;
+    font-size: 12px;
+    font-weight: 700;
     text-align: center;
     margin-bottom: 12px;
 }
 
-/* Current institution label */
-
 .timeline-current-label {
     display: table;
     align-self: center;
-    color: #ffffff;
-    background: #263b5e;
-    font-size: 9px;
-    font-weight: 700;
+    color: #fff;
+    background: #174b91;
+    font-size: 10px;
+    font-weight: 800;
     padding: 5px 10px;
     border-radius: 4px;
     margin-bottom: 10px;
-    letter-spacing: 0.5px;
+    letter-spacing: .5px;
     text-transform: uppercase;
 }
 
-/* Details */
-
 .timeline-details {
     width: 100%;
-    border-top: 1px solid #edf0f5;
+    border-top: 1px solid #e2eaf4;
     padding-top: 11px;
     margin-top: auto;
 }
@@ -323,37 +376,36 @@
     align-items: flex-start;
     gap: 8px;
     margin-bottom: 8px;
-    font-size: 11.5px;
-    line-height: 1.45;
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .timeline-detail-label {
-    color: #8994a5;
+    color: #536781;
+    font-weight: 600;
     flex-shrink: 0;
 }
 
 .timeline-detail-value {
-    color: #46556b;
-    font-weight: 600;
+    color: #233c5d;
+    font-weight: 700;
     text-align: right;
 }
 
 .timeline-rank {
     display: inline-block;
-    background: #f1f5fb;
-    color: #263b5e;
-    border: 1px solid #e2eaf5;
+    background: #eaf1fb;
+    color: #174b91;
+    border: 1px solid #cbdcf2;
     padding: 3px 8px;
     border-radius: 5px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .timeline-rank-na {
-    color: #9aa3b0;
-    font-weight: 500;
+    color: #536781;
+    font-weight: 600;
 }
-
-/* Final single-card stage */
 
 .timeline-stage.last-stage {
     margin-bottom: 0;
@@ -363,52 +415,17 @@
     grid-column: 1;
 }
 
-/* =============================================
-   TABLET LAYOUT
-============================================= */
-
 @media screen and (max-width: 850px) {
-
-    .timeline-stage {
-        column-gap: 55px;
-    }
-
-    .timeline-card {
-        padding: 17px 14px;
-        min-height: 320px;
-    }
-
-    .timeline-card.left-card::after {
-        right: -29px;
-        width: 29px;
-    }
-
-    .timeline-card.right-card::before {
-        left: -29px;
-        width: 29px;
-    }
-
+    .timeline-stage { column-gap: 55px; }
+    .timeline-card { padding: 16px 14px; }
+    .timeline-card.left-card::after { right: -29px; width: 29px; }
+    .timeline-card.right-card::before { left: -29px; width: 29px; }
 }
 
-/* =============================================
-   MOBILE LAYOUT
-============================================= */
-
 @media screen and (max-width: 650px) {
-
-    .academic-timeline-section {
-        padding: 5px;
-    }
-
-    .timeline-heading {
-        margin-bottom: 25px;
-    }
-
-    .timeline-heading h2 {
-        font-size: 22px;
-    }
-
-    /* Highway moves to the left */
+    .academic-timeline-section { padding: 5px; }
+    .timeline-heading { margin-bottom: 25px; }
+    .timeline-heading h2 { font-size: 24px; }
 
     .academic-highway::before {
         left: 12px;
@@ -421,12 +438,10 @@
         transform: none;
     }
 
-    /* One card per row on mobile */
-
     .timeline-stage {
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 14px;
         margin-bottom: 20px;
         padding-left: 38px;
     }
@@ -436,7 +451,16 @@
         width: 100%;
         min-height: 0;
         margin-top: 0;
-        padding: 18px 15px;
+        padding: 17px 15px;
+    }
+
+    .timeline-card:not(.is-open) {
+        min-height: 125px;
+        padding: 8px 15px;
+    }
+
+    .timeline-card:not(.is-open) .timeline-logo {
+        height: 105px;
     }
 
     .timeline-card.left-card::after,
@@ -454,12 +478,8 @@
         transform: translateX(-50%);
     }
 
-    .timeline-stage.last-stage .timeline-card {
-        width: 100%;
-    }
-
+    .timeline-stage.last-stage .timeline-card { width: 100%; }
 }
-
 </style>
 
 
@@ -806,7 +826,7 @@
         <style>
           .academic-dashboard {
             padding: 35px 15px;
-            font-family: 'Segoe UI', Arial, sans-serif;
+
             background: #ffffff;
           }
 
@@ -1607,7 +1627,7 @@
     max-width: 1200px;
     margin: 35px auto;
     padding: 20px;
-    font-family: Arial, Helvetica, sans-serif;
+
     color: #333;
 }
 
@@ -1933,7 +1953,7 @@
           /* Main Section */
 
           .pg-teaching {
-            font-family: 'Segoe UI', Arial, sans-serif;
+
           }
 
           .pg-teaching .pg-heading h1 {
@@ -2500,6 +2520,83 @@
   ga('send', 'pageview');
 </script>
 
---> <script type="text/javascript" src="./main.70a66962.js"></script></body>
+--> <script type="text/javascript" src="./main.70a66962.js"></script>
+<script>
+/* Timeline cards behave like one-at-a-time interactive book covers. */
+(function () {
+    function initialiseExperienceTimeline() {
+        const cards = Array.from(document.querySelectorAll(
+            '.academic-timeline-section .timeline-card'
+        ));
+
+        if (!cards.length) return;
+
+        function closeCard(card) {
+            card.classList.remove('is-open');
+            card.setAttribute('aria-expanded', 'false');
+        }
+
+        function openCard(card) {
+            cards.forEach(function (otherCard) {
+                if (otherCard !== card) closeCard(otherCard);
+            });
+            card.classList.add('is-open');
+            card.setAttribute('aria-expanded', 'true');
+        }
+
+        cards.forEach(function (card) {
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-expanded', 'false');
+            card.setAttribute(
+                'aria-label',
+                'Show or hide experience details: ' +
+                (card.querySelector('.timeline-institute')?.textContent.trim() || 'Institution')
+            );
+
+            card.addEventListener('click', function (event) {
+                const link = event.target.closest('a');
+
+                /* On a closed cover, the first click opens the card.
+                   Links become active after the card has been opened. */
+                if (link && !card.classList.contains('is-open')) {
+                    event.preventDefault();
+                    openCard(card);
+                    return;
+                }
+
+                if (link && card.classList.contains('is-open')) return;
+
+                if (card.classList.contains('is-open')) {
+                    closeCard(card);
+                } else {
+                    openCard(card);
+                }
+            });
+
+            card.addEventListener('keydown', function (event) {
+                if (event.target.closest('a')) return;
+
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    if (card.classList.contains('is-open')) {
+                        closeCard(card);
+                    } else {
+                        openCard(card);
+                    }
+                }
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initialiseExperienceTimeline);
+    } else {
+        initialiseExperienceTimeline();
+    }
+})();
+</script>
+
+</body>
 
 </html>
